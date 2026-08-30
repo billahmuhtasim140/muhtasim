@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUHTASIM — Tech, chosen carefully.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow" id="heroEyebrow">NEW ARRIVALS</div>
+        <h1 id="heroTitle">Hardware built for the next thing you build.</h1>
+        <p id="heroSubtitle">Loading…</p>
+        <div class="hero-cta">
+          <a href="products.html" class="btn btn-primary" id="heroCtaBtn">Shop All Products</a>
+          <a href="about.html" class="btn btn-outline">Our Story</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="stat1num">10K+</strong><span id="stat1label">Units Shipped</span></div>
+          <div><strong id="stat2num">4.8/5</strong><span id="stat2label">Avg. Rating</span></div>
+          <div><strong id="stat3num">24H</strong><span id="stat3label">Dispatch Time</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-tag">MTX // LIVE FEED</span>
+        <img id="heroImage" src="" alt="Featured hardware">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px;padding-bottom:56px;">
+    <div class="container">
+      <div class="feature-bar">
+        <div><h4>Free Shipping</h4><p>On every order over &#2547;5,000, nationwide.</p></div>
+        <div><h4>7-Day Returns</h4><p>Changed your mind? Send it back, no questions.</p></div>
+        <div><h4>Verified Specs</h4><p>Every datasheet checked before it's listed.</p></div>
+        <div><h4>Real Support</h4><p>A person replies to every message, same day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Catalog // 04 categories</div>
+          <h2>Featured Hardware</h2>
+        </div>
+        <a href="products.html" class="btn-ghost">View full catalog &rarr;</a>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="banner">
+        <div class="banner-copy">
+          <div class="eyebrow">Limited Time</div>
+          <h2 id="bannerTitle">Season Sale</h2>
+          <p id="bannerText">Loading offer…</p>
+          <a href="products.html" class="btn btn-primary" style="width:fit-content;" id="bannerCtaBtn">View Deals</a>
+        </div>
+        <div class="banner-media"><img id="bannerImage" src="" alt="Promotional banner"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

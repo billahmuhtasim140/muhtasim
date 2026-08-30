@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — MUHTASIM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-head container">
+    <div class="crumb"><a href="index.html">Home</a> / Cart</div>
+    <div class="eyebrow">Checkout // 01</div>
+    <h1>Your Cart</h1>
+  </div>
+
+  <section class="section">
+    <div class="container" id="cartLayout" style="display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start;">
+      <div>
+        <div id="cartItems"></div>
+
+        <form id="checkoutForm" style="display:none;margin-top:36px;border-top:1px solid var(--border);padding-top:32px;">
+          <div class="eyebrow">Checkout // 02</div>
+          <h3 style="margin-bottom:20px;">Delivery Details</h3>
+          <div class="field-row">
+            <div class="field"><label for="coName">Full Name</label><input id="coName" required></div>
+            <div class="field"><label for="coEmail">Email</label><input type="email" id="coEmail" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="coPhone">Phone</label><input id="coPhone" required></div>
+            <div class="field"><label for="coAddress">Delivery Address</label><input id="coAddress" required></div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+          <p id="checkoutNote" style="margin-top:12px;font-size:.85rem;"></p>
+        </form>
+      </div>
+
+      <aside class="cart-summary">
+        <h3 style="margin-bottom:20px;">Order Summary</h3>
+        <div class="summary-line"><span>Subtotal</span><span id="sumSubtotal">&#2547;0</span></div>
+        <div class="summary-line"><span>Shipping</span><span id="sumShipping">&#2547;0</span></div>
+        <div class="summary-line total"><span>Total</span><span id="sumTotal">&#2547;0</span></div>
+        <button class="btn btn-primary btn-block mt" id="checkoutBtn">Checkout</button>
+        <a href="products.html" class="btn btn-outline btn-block mt">Continue Shopping</a>
+      </aside>
+    </div>
+
+    <div class="container empty-state" id="emptyCart" style="display:none;">
+      <div class="eyebrow">Cart Empty</div>
+      <h3>Nothing here yet</h3>
+      <p>Add some hardware to get started.</p>
+      <a href="products.html" class="btn btn-primary mt" style="width:fit-content;margin:24px auto 0;">Browse Products</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

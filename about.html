@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — MUHTASIM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-head container">
+    <div class="crumb"><a href="index.html">Home</a> / About</div>
+    <div class="eyebrow">Our Story</div>
+    <h1 id="aboutTitle">We build the store we'd want to shop at.</h1>
+  </div>
+
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;">
+      <div>
+        <p id="aboutBody" style="font-size:1.02rem;"></p>
+        <p id="aboutBody2"></p>
+      </div>
+      <div class="hero-visual" style="aspect-ratio:4/3;">
+        <span class="hero-tag">MTX // ORIGIN</span>
+        <img id="aboutImage" src="" alt="Muhtasim workspace">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="feature-bar">
+        <div><h4>Founded</h4><p>Started in Rajshahi, Bangladesh.</p></div>
+        <div><h4>Focus</h4><p>Audio, peripherals, wearables, computers.</p></div>
+        <div><h4>Approach</h4><p>Every spec sheet checked personally.</p></div>
+        <div><h4>Promise</h4><p>Fair prices, honest descriptions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container text-center">
+      <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
+      <h2>Explore the full catalog</h2>
+      <a href="products.html" class="btn btn-primary mt" style="width:fit-content;margin:16px auto 0;">Shop All Products</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const c = await renderHeader('about.html');
+    await renderFooter(c);
+    document.getElementById('aboutTitle').textContent = c.aboutTitle;
+    document.getElementById('aboutBody').textContent = c.aboutBody;
+    document.getElementById('aboutBody2').textContent = c.aboutBody2;
+    document.getElementById('aboutImage').src = c.heroImage || svgPlaceholder('MUHTASIM // HQ', 3);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* ==========================================================================
+   MUHTASIM — admin panel
+   ========================================================================== */
+
+body.admin-body{ background:var(--c-void); }
+
+/* ---------- login screen ---------- */
+.admin-login{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.login-card{
+  width:100%; max-width:380px; background:var(--panel); border:1px solid var(--border);
+  padding:40px 34px; position:relative;
+}
+.login-card::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--c-maroon), var(--accent), var(--c-maroon));
+}
+.login-card .logo{ justify-content:center; margin-bottom:6px; font-size:1.5rem; }
+.login-card .sub{
+  text-align:center; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--text-faint); margin-bottom:30px;
+}
+.login-error{ color:var(--accent); font-size:.82rem; font-family:var(--font-mono); margin-top:10px; display:none; }
+.login-hint{ font-size:.76rem; color:var(--text-faint); margin-top:20px; text-align:center; }
+.login-hint code{ color:var(--accent); font-family:var(--font-mono); }
+
+/* ---------- shell ---------- */
+.admin-shell{ display:grid; grid-template-columns:230px 1fr; min-height:100vh; }
+.admin-sidebar{
+  background:#0D1524; border-right:1px solid var(--border);
+  padding:24px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh;
+}
+.admin-sidebar .logo{ font-size:1.1rem; padding:0 10px; margin-bottom:30px; }
+.admin-nav{ display:flex; flex-direction:column; gap:2px; flex:1; }
+.admin-nav button{
+  display:flex; align-items:center; gap:10px; text-align:left; width:100%;
+  background:transparent; border:none; color:var(--text-dim);
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase;
+  padding:12px 10px; cursor:pointer; border-left:2px solid transparent;
+}
+.admin-nav button:hover{ color:var(--c-mist); }
+.admin-nav button.active{ color:var(--c-mist); background:rgba(255,176,0,.1); border-left-color:var(--accent); }
+.admin-sidebar .exit{
+  border-top:1px solid var(--border); padding-top:16px; margin-top:16px;
+}
+.admin-sidebar .exit a, .admin-sidebar .exit button{
+  display:block; width:100%; text-align:left; background:none; border:none; cursor:pointer;
+  font-family:var(--font-mono); font-size:.76rem; color:var(--text-faint); padding:10px; text-transform:uppercase; letter-spacing:.04em;
+}
+.admin-sidebar .exit a:hover, .admin-sidebar .exit button:hover{ color:var(--accent); }
+
+.admin-main{ padding:36px 40px 80px; overflow-x:hidden; }
+.admin-panel{ display:none; }
+.admin-panel.active{ display:block; }
+.admin-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:28px; flex-wrap:wrap; }
+.admin-head p{ margin:4px 0 0; }
+
+/* ---------- stat cards ---------- */
+.stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:36px; }
+.stat-card{ background:var(--panel); border:1px solid var(--border); padding:22px; }
+.stat-card .num{ font-family:var(--font-display); font-size:1.9rem; color:var(--c-mist); }
+.stat-card .lbl{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-top:6px; }
+
+/* ---------- table ---------- */
+.admin-table-wrap{ border:1px solid var(--border); background:var(--panel); overflow-x:auto; }
+table.admin-table{ width:100%; border-collapse:collapse; min-width:720px; }
+.admin-table th{
+  text-align:left; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--text-faint); padding:14px 16px; border-bottom:1px solid var(--border);
+}
+.admin-table td{ padding:12px 16px; border-bottom:1px solid var(--border); font-size:.85rem; vertical-align:middle; }
+.admin-table tr:last-child td{ border-bottom:none; }
+.admin-table img{ width:44px; height:44px; object-fit:cover; border:1px solid var(--border); }
+.row-actions{ display:flex; gap:8px; }
+.row-actions button{
+  background:transparent; border:1px solid var(--border); color:var(--text-dim);
+  padding:6px 12px; font-family:var(--font-mono); font-size:.68rem; text-transform:uppercase; cursor:pointer;
+}
+.row-actions button:hover{ border-color:var(--accent); color:var(--c-mist); }
+.row-actions button.danger:hover{ border-color:var(--accent); background:var(--accent); color:var(--c-mist); }
+.low-stock{ color:var(--accent); }
+
+/* ---------- modal ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(6,10,20,.72); backdrop-filter:blur(3px);
+  display:none; align-items:flex-start; justify-content:center; z-index:200; padding:40px 20px; overflow-y:auto;
+}
+.modal-overlay.open{ display:flex; }
+.modal{
+  background:var(--panel); border:1px solid var(--border-soft); width:100%; max-width:640px; padding:32px;
+  box-shadow:var(--shadow-glow);
+}
+.modal h3{ margin-bottom:20px; }
+.modal-close{
+  float:right; background:none; border:1px solid var(--border); color:var(--text-dim); width:30px; height:30px; cursor:pointer;
+}
+
+/* ---------- content editor sections ---------- */
+.admin-card{ background:var(--panel); border:1px solid var(--border); padding:26px 28px; margin-bottom:24px; }
+.admin-card h3{ margin-bottom:4px; }
+.admin-card .desc{ font-size:.82rem; color:var(--text-faint); margin-bottom:20px; }
+.img-preview{
+  width:180px; aspect-ratio:4/3; border:1px solid var(--border); object-fit:cover; background:#0C1424; margin-bottom:14px;
+}
+.upload-row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.save-bar{
+  position:sticky; bottom:0; background:rgba(6,10,20,.92); backdrop-filter:blur(8px);
+  border-top:1px solid var(--border); padding:16px 0; margin-top:12px; display:flex; justify-content:flex-end; gap:12px;
+}
+
+@media (max-width:900px){
+  .admin-shell{ grid-template-columns:1fr; }
+  .admin-sidebar{ position:relative; height:auto; flex-direction:row; overflow-x:auto; align-items:center; }
+  .admin-nav{ flex-direction:row; }
+  .admin-sidebar .logo{ display:none; }
+  .admin-sidebar .exit{ border:none; margin:0; padding:0; }
+  .stat-grid{ grid-template-columns:1fr 1fr; }
+  .admin-main{ padding:24px 16px 60px; }
+}

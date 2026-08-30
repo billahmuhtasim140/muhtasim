@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Product — MUHTASIM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-head container">
+    <div class="crumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="crumbName">Product</span></div>
+  </div>
+
+  <section class="section" id="pdSection" style="padding-top:48px;">
+    <div class="container pd-grid">
+      <div class="pd-media">
+        <img id="pdImage" src="" alt="">
+      </div>
+      <div class="pd-info">
+        <div class="card-cat" id="pdCategory">Category</div>
+        <h1 id="pdName" style="margin-top:6px;">Product name</h1>
+        <div class="pd-sku" id="pdSku">SKU // ---</div>
+        <div class="pd-price" id="pdPrice">&#2547;0</div>
+        <p class="pd-desc" id="pdDesc">Loading…</p>
+
+        <div class="qty-row">
+          <div class="qty-control">
+            <button id="qtyMinus" aria-label="Decrease quantity">&minus;</button>
+            <span id="qtyValue">1</span>
+            <button id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+        </div>
+        <p id="stockNote" style="font-family:var(--font-mono);font-size:.78rem;color:var(--text-faint);"></p>
+
+        <table class="spec-table" id="specTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">You Might Also Like</div><h2>Related Products</h2></div>
+      </div>
+      <div class="grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <div class="container" id="notFoundState" style="display:none;padding:80px 24px;text-align:center;">
+    <div class="eyebrow" style="justify-content:center;">404</div>
+    <h2>Product not found</h2>
+    <p>It may have been removed. <a href="products.html" style="color:var(--accent);">Back to catalog &rarr;</a></p>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

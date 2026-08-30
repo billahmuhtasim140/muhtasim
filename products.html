@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products — MUHTASIM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-head container">
+    <div class="crumb"><a href="index.html">Home</a> / Products</div>
+    <div class="eyebrow">Full Catalog</div>
+    <h1>All Products</h1>
+    <p style="max-width:56ch;">Browse everything currently in stock. Filter by category or search for a specific piece of hardware.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:32px;">
+        <div class="cat-strip" id="catStrip"></div>
+        <div class="field" style="margin:0;min-width:220px;">
+          <input type="search" id="searchInput" placeholder="Search products…">
+        </div>
+      </div>
+      <p id="resultCount" style="font-family:var(--font-mono);font-size:.78rem;color:var(--text-faint);"></p>
+      <div class="grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="eyebrow">No Results</div>
+        <h3>Nothing matches that search</h3>
+        <p>Try a different keyword or clear the category filter.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

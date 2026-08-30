@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — MUHTASIM</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- LOGIN SCREEN -->
+<div class="admin-login" id="loginScreen">
+  <div class="login-card">
+    <div class="logo">MUHTASIM<span class="dot">.</span></div>
+    <div class="sub">Admin Access</div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" required autofocus>
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Enter Panel</button>
+      <p class="login-error" id="loginError">Incorrect email or password.</p>
+    </form>
+    <p class="login-hint">Sign in with the admin account created in Supabase &rarr; Authentication &rarr; Users.</p>
+    <p class="login-hint"><a href="index.html" style="color:var(--text-dim);">&larr; Back to store</a></p>
+  </div>
+</div>
+
+<!-- ADMIN SHELL -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <aside class="admin-sidebar">
+    <div class="logo">MUHTASIM<span class="dot">.</span></div>
+    <nav class="admin-nav" id="adminNav">
+      <button data-panel="dashboard" class="active">Dashboard</button>
+      <button data-panel="products">Products</button>
+      <button data-panel="orders">Orders</button>
+      <button data-panel="content">Site Text</button>
+      <button data-panel="banner">Ad / Banner Images</button>
+      <button data-panel="settings">Settings</button>
+    </nav>
+    <div class="exit">
+      <a href="index.html">&larr; View Store</a>
+      <button id="logoutBtn">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- DASHBOARD -->
+    <section class="admin-panel active" id="panel-dashboard">
+      <div class="admin-head">
+        <div><div class="eyebrow">Overview</div><h2>Dashboard</h2></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">Total Products</div></div>
+        <div class="stat-card"><div class="num" id="statCats">0</div><div class="lbl">Categories</div></div>
+        <div class="stat-card"><div class="num" id="statLow">0</div><div class="lbl">Low Stock (&lt;10)</div></div>
+        <div class="stat-card"><div class="num" id="statCart">0</div><div class="lbl">Items In Live Cart</div></div>
+      </div>
+      <div class="admin-card">
+        <h3>Quick Actions</h3>
+        <p class="desc">Jump straight to the most common tasks.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="qaAddProduct">+ Add Product</button>
+          <button class="btn btn-outline btn-sm" data-goto="content">Edit Site Text</button>
+          <button class="btn btn-outline btn-sm" data-goto="banner">Change Banner Image</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="admin-panel" id="panel-products">
+      <div class="admin-head">
+        <div><div class="eyebrow">Catalog</div><h2>Products</h2><p>Add, edit or remove items from the store.</p></div>
+        <button class="btn btn-primary" id="addProductBtn">+ Add Product</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Image</th><th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="admin-panel" id="panel-orders">
+      <div class="admin-head">
+        <div><div class="eyebrow">Sales</div><h2>Orders</h2><p>Orders placed by customers at checkout.</p></div>
+        <button class="btn btn-outline btn-sm" id="refreshOrdersBtn">Refresh</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Date</th><th>Customer</th><th>Contact</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody id="orderTableBody"><tr><td colspan="6">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SITE TEXT -->
+    <section class="admin-panel" id="panel-content">
+      <div class="admin-head">
+        <div><div class="eyebrow">Copy</div><h2>Site Text</h2><p>Edit the text shown across the homepage, about and contact pages.</p></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Brand</h3>
+        <p class="desc">Shown in the header and footer logo.</p>
+        <div class="field-row">
+          <div class="field"><label for="f-brand">Brand Name</label><input id="f-brand"></div>
+          <div class="field"><label for="f-tagline">Tagline</label><input id="f-tagline"></div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Homepage Hero</h3>
+        <p class="desc">The large section at the top of the homepage.</p>
+        <div class="field"><label for="f-heroEyebrow">Eyebrow Label</label><input id="f-heroEyebrow"></div>
+        <div class="field"><label for="f-heroTitle">Headline</label><textarea id="f-heroTitle"></textarea></div>
+        <div class="field"><label for="f-heroSubtitle">Subheadline</label><textarea id="f-heroSubtitle"></textarea></div>
+        <div class="field-row">
+          <div class="field"><label for="f-heroCtaText">Button Text</label><input id="f-heroCtaText"></div>
+          <div class="field"><label for="f-heroCtaLink">Button Link</label><input id="f-heroCtaLink"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-stat1num">Stat 1 Number</label><input id="f-stat1num"></div>
+          <div class="field"><label for="f-stat1label">Stat 1 Label</label><input id="f-stat1label"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-stat2num">Stat 2 Number</label><input id="f-stat2num"></div>
+          <div class="field"><label for="f-stat2label">Stat 2 Label</label><input id="f-stat2label"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-stat3num">Stat 3 Number</label><input id="f-stat3num"></div>
+          <div class="field"><label for="f-stat3label">Stat 3 Label</label><input id="f-stat3label"></div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Promo Banner</h3>
+        <p class="desc">The sale banner near the bottom of the homepage, and the announcement bar in the header.</p>
+        <div class="field"><label for="f-bannerTitle">Banner Title</label><input id="f-bannerTitle"></div>
+        <div class="field"><label for="f-bannerText">Banner Text</label><textarea id="f-bannerText"></textarea></div>
+        <div class="field"><label for="f-bannerCtaText">Banner Button Text</label><input id="f-bannerCtaText"></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>About Page</h3>
+        <div class="field"><label for="f-aboutTitle">Title</label><input id="f-aboutTitle"></div>
+        <div class="field"><label for="f-aboutBody">Paragraph 1</label><textarea id="f-aboutBody"></textarea></div>
+        <div class="field"><label for="f-aboutBody2">Paragraph 2</label><textarea id="f-aboutBody2"></textarea></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Contact Info</h3>
+        <div class="field-row">
+          <div class="field"><label for="f-contactEmail">Email</label><input id="f-contactEmail"></div>
+          <div class="field"><label for="f-contactPhone">Phone</label><input id="f-contactPhone"></div>
+        </div>
+        <div class="field"><label for="f-contactAddress">Address</label><input id="f-contactAddress"></div>
+        <div class="field"><label for="f-footerAbout">Footer Description</label><textarea id="f-footerAbout"></textarea></div>
+      </div>
+
+      <div class="save-bar">
+        <button class="btn btn-outline" id="cancelContentBtn">Discard Changes</button>
+        <button class="btn btn-primary" id="saveContentBtn">Save All Text</button>
+      </div>
+    </section>
+
+    <!-- BANNER / AD IMAGES -->
+    <section class="admin-panel" id="panel-banner">
+      <div class="admin-head">
+        <div><div class="eyebrow">Visuals</div><h2>Ad / Banner Images</h2><p>Change the featured images shown on the homepage and about page. Paste an image URL or upload a file from your device.</p></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Hero Image</h3>
+        <p class="desc">Right-hand image in the homepage hero (also used on the About page).</p>
+        <img class="img-preview" id="preview-heroImage" src="" alt="Hero preview">
+        <div class="upload-row">
+          <input type="text" id="f-heroImage" placeholder="https://example.com/image.jpg" style="flex:1;min-width:220px;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:12px 14px;">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">Upload File<input type="file" accept="image/*" id="upload-heroImage" style="display:none;"></label>
+          <button class="btn btn-ghost btn-sm" data-clear-img="heroImage">Reset</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Promo Banner Image</h3>
+        <p class="desc">Right-hand image in the sale banner section of the homepage.</p>
+        <img class="img-preview" id="preview-bannerImage" src="" alt="Banner preview">
+        <div class="upload-row">
+          <input type="text" id="f-bannerImage" placeholder="https://example.com/image.jpg" style="flex:1;min-width:220px;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:12px 14px;">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">Upload File<input type="file" accept="image/*" id="upload-bannerImage" style="display:none;"></label>
+          <button class="btn btn-ghost btn-sm" data-clear-img="bannerImage">Reset</button>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <button class="btn btn-outline" id="cancelBannerBtn">Discard Changes</button>
+        <button class="btn btn-primary" id="saveBannerBtn">Save Images</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="admin-panel" id="panel-settings">
+      <div class="admin-head">
+        <div><div class="eyebrow">Danger Zone</div><h2>Settings</h2></div>
+      </div>
+      <div class="admin-card">
+        <h3>Seed Sample Data</h3>
+        <p class="desc">Store connected but empty? Load the 10 sample products and default site text into your Supabase database. Safe to run again — it won't duplicate existing items.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="seedProductsBtn">Seed Sample Products</button>
+          <button class="btn btn-outline btn-sm" id="seedContentBtn">Load Default Site Text</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>Admin Account</h3>
+        <p class="desc">Admin sign-in is managed through Supabase Authentication, not this panel. To add or remove admins, or reset a password, go to your Supabase project &rarr; Authentication &rarr; Users.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- PRODUCT EDITOR MODAL -->
+<div class="modal-overlay" id="productModalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeModalBtn">&times;</button>
+    <h3 id="modalTitle">Add Product</h3>
+    <form id="productForm">
+      <input type="hidden" id="pf-id">
+      <div class="field-row">
+        <div class="field"><label for="pf-name">Product Name</label><input id="pf-name" required></div>
+        <div class="field"><label for="pf-sku">SKU</label><input id="pf-sku" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pf-category">Category</label><input id="pf-category" required></div>
+        <div class="field"><label for="pf-badge">Badge (optional: NEW / HOT)</label><input id="pf-badge"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pf-price">Price (&#2547;)</label><input id="pf-price" type="number" min="0" required></div>
+        <div class="field"><label for="pf-oldPrice">Old Price (optional)</label><input id="pf-oldPrice" type="number" min="0"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pf-stock">Stock</label><input id="pf-stock" type="number" min="0" required></div>
+        <div class="field"><label for="pf-featured">Featured on Homepage</label>
+          <select id="pf-featured"><option value="false">No</option><option value="true">Yes</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="pf-desc">Description</label><textarea id="pf-desc" required></textarea></div>
+      <div class="field"><label for="pf-specs">Specs (one per line, "Label: Value")</label><textarea id="pf-specs" placeholder="Battery: 40 hrs&#10;Weight: 268g"></textarea></div>
+      <div class="field">
+        <label for="pf-image">Product Image URL (optional — leave blank for auto placeholder)</label>
+        <input id="pf-image" placeholder="https://example.com/image.jpg">
+      </div>
+      <div class="save-bar" style="justify-content:space-between;">
+        <button type="button" class="btn btn-outline" id="deleteProductBtn" style="display:none;">Delete Product</button>
+        <button type="submit" class="btn btn-primary">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

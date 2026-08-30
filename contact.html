@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — MUHTASIM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-head container">
+    <div class="crumb"><a href="index.html">Home</a> / Contact</div>
+    <div class="eyebrow">Get In Touch</div>
+    <h1>Contact Us</h1>
+  </div>
+
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;">
+      <form id="contactForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="cName">Name</label>
+            <input type="text" id="cName" required>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cSubject">Subject</label>
+          <input type="text" id="cSubject" required>
+        </div>
+        <div class="field">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="formNote" style="margin-top:14px;font-size:.85rem;"></p>
+      </form>
+
+      <div>
+        <div class="feature-bar" style="grid-template-columns:1fr;">
+          <div><h4>Email</h4><p id="contactEmail"></p></div>
+          <div><h4>Phone</h4><p id="contactPhone"></p></div>
+          <div><h4>Address</h4><p id="contactAddress"></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const c = await renderHeader('contact.html');
+    await renderFooter(c);
+    document.getElementById('contactEmail').textContent = c.contactEmail;
+    document.getElementById('contactPhone').textContent = c.contactPhone;
+    document.getElementById('contactAddress').textContent = c.contactAddress;
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formNote').textContent = 'Message sent — we\u2019ll reply within one business day.';
+      document.getElementById('formNote').style.color = 'var(--accent)';
+      e.target.reset();
+      showToast('Message sent');
+    });
+  });
+</script>
+</body>
+</html>
